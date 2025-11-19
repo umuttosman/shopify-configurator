@@ -2,17 +2,14 @@
   "version": 2,
   "builds": [
     {
-      "src": "quick-server.js",
+      "src": "api/**.js",
       "use": "@vercel/node"
     }
   ],
-  "routes": [
+  "rewrites": [
     {
-      "src": "/(.*)",
-      "dest": "quick-server.js"
+      "source": "/apps/configurator-1/(.*)",
+      "destination": "/api/$1"
     }
-  ],
-  "env": {
-    "NODE_ENV": "production"
-  }
+  ]
 }
