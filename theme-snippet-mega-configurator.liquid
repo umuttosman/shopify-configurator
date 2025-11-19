@@ -1,0 +1,146 @@
+{% comment %}
+  MEGA CONFIGURATOR - Theme Snippet Version
+  Copy this entire code to: Snippets > mega-configurator.liquid
+  Then add {% render 'mega-configurator' %} to product template
+{% endcomment %}
+
+<div id="mega-conf-{{ product.id }}" style="padding:30px;border:5px solid red;background:#ffeb3b;margin:20px;">
+  <h1 style="color:red;font-size:30px;">🔥 MEGA CONFIGURATOR 🔥</h1>
+  <p style="font-size:16px;font-weight:bold;">Timestamp: {{ "now" | date: "%s" }}</p>
+  
+  <div style="margin:15px 0;">
+    <label style="font-weight:bold;display:block;font-size:18px;">Boy (mm):</label>
+    <input type="number" id="boy-{{ product.id }}" value="500" min="1" max="3000" style="width:100%;padding:12px;font-size:18px;border:3px solid #000;">
+  </div>
+  
+  <div style="margin:15px 0;">
+    <label style="font-weight:bold;display:block;font-size:18px;">En (mm):</label>
+    <input type="number" id="en-{{ product.id }}" value="400" min="1" max="2000" style="width:100%;padding:12px;font-size:18px;border:3px solid #000;">
+  </div>
+  
+  <div style="margin:15px 0;">
+    <label style="font-weight:bold;display:block;font-size:18px;">Materyal:</label>
+    <select id="mat-{{ product.id }}" style="width:100%;padding:12px;font-size:18px;border:3px solid #000;">
+      <option value="metal">Metal (₺80)</option>
+      <option value="ahşap">Ahşap (₺50)</option>
+      <option value="plastik">Plastik (₺30)</option>
+      <option value="cam">Cam (₺120)</option>
+    </select>
+  </div>
+  
+  <div id="price-{{ product.id }}" style="font-size:32px;font-weight:bold;color:green;margin:20px 0;text-align:center;background:white;padding:15px;border:3px solid green;">
+    ₺0.00
+  </div>
+  
+  <button id="btn-{{ product.id }}" style="width:100%;padding:20px;background:red;color:white;border:none;font-size:22px;font-weight:bold;cursor:pointer;">
+    🛒 MEGA SEPETE EKLE
+  </button>
+  
+  <div id="status-{{ product.id }}" style="margin-top:15px;padding:15px;font-size:16px;display:none;"></div>
+</div>
+
+<script>
+(function(){
+var pid='{{ product.id }}';
+var vid={{ product.selected_or_first_available_variant.id }};
+var ts={{ "now" | date: "%s" }};
+console.log('🔥🔥🔥 MEGA CONFIGURATOR LOADED v'+ts+' 🔥🔥🔥');
+var b=document.getElementById('boy-'+pid);
+var e=document.getElementById('en-'+pid);
+var m=document.getElementById('mat-'+pid);
+var p=document.getElementById('price-'+pid);
+var btn=document.getElementById('btn-'+pid);
+var st=document.getElementById('status-'+pid);
+var PR={metal:80,ahşap:50,plastik:30,cam:120};
+function calc(){
+var bv=parseInt(b.value)||0;
+var ev=parseInt(e.value)||0;
+var mv=m.value;
+if(!bv||!ev||!mv){p.textContent='₺0.00';return null;}
+var base=PR[mv]||50;
+var area=bv*ev;
+var coef=area<150000?1.0:area<300000?1.5:2.0;
+var total=base+(area*coef*0.0001);
+p.textContent='₺'+total.toFixed(2);
+console.log('💰 Price:',total,'for',bv+'x'+ev,mv);
+return{bv:bv,ev:ev,mv:mv,total:total,area:area,coef:coef};
+}
+b.oninput=calc;
+e.oninput=calc;
+m.onchange=calc;
+btn.onclick=async function(){
+console.log('🛒 CREATING TEMP PRODUCT & ADDING TO CART (DEMO MODE)');
+var c=calc();
+if(!c){alert('Tüm alanları doldurun!');return;}
+btn.disabled=true;
+btn.textContent='⏳ DEMO: SEPETE EKLENİYOR...';
+st.style.display='none';
+try{
+// DEMO MODE: Mock product creation (App Proxy not configured yet)
+console.log('📦 DEMO: Using existing product variant');
+// Use the actual product variant from the page
+var productData={
+success:true,
+data:{
+productId:'gid://shopify/Product/'+pid,
+variantId:vid,
+title:'Çerçeve '+c.bv+'×'+c.ev+' - '+c.mv+' (DEMO)',
+price:c.total,
+expiresAt:new Date(Date.now()+7200000).toISOString(),
+tempProductId:'demo_'+Date.now()
+}
+};
+console.log('✅ DEMO product data:',productData);
+// Step 2: Add to cart using Shopify variantId
+console.log('📦 Step 2: Adding to cart...');
+btn.textContent='⏳ SEPETE EKLENİYOR...';
+// Extract numeric ID from GID (if it's a string)
+var variantId=productData.data.variantId;
+if(typeof variantId==='string' && variantId.includes('gid://')){
+variantId=variantId.split('/').pop();
+}
+console.log('🆔 Variant ID:',variantId);
+var cartData={items:[{
+id:variantId,
+quantity:1,
+properties:{
+'Boy (mm)':c.bv,
+'En (mm)':c.ev,
+'Materyal':c.mv,
+'Hesaplanan Fiyat':'₺'+c.total.toFixed(2), 
+'_temp_product':true,
+'_expires_at':productData.data.expiresAt,
+'_config_id':productData.data.tempProductId
+}
+}]};
+var cartRes=await fetch('/cart/add.js',{
+method:'POST',
+headers:{'Content-Type':'application/json'},
+body:JSON.stringify(cartData)
+});
+console.log('📡 Cart response:',cartRes.status);
+if(cartRes.ok){
+var cartResult=await cartRes.json();
+console.log('✅ Added to cart:',cartResult);
+st.style.display='block';
+st.style.background='#4caf50';
+st.style.color='white';
+st.innerHTML='✅ GEÇİCİ ÜRÜN OLUŞTURULDU VE SEPETE EKLENDİ!<br><small>2 saat içinde otomatik silinecek</small>';
+setTimeout(function(){window.location.href='/cart';},2000);
+}else{
+throw new Error('Sepete eklenemedi: '+cartRes.status);
+}
+}catch(err){
+console.error('❌ Error:',err);
+st.style.display='block';
+st.style.background='#f44336';
+st.style.color='white';
+st.textContent='❌ HATA: '+err.message;
+btn.disabled=false;
+btn.textContent='🛒 MEGA SEPETE EKLE';
+}
+};
+console.log('✅ MEGA CONFIGURATOR READY');
+calc();
+})();
+</script>

@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Theme Block Test - Shopify Configurator</title>
+    <style>
+        body { 
+            font-family: Arial, sans-serif; 
+            max-width: 800px; 
+            margin: 0 auto; 
+            padding: 20px; 
+            background: #f8f9fa;
+        }
+        
+        .product-configurator {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            margin: 20px 0;
+        }
+        
+        .configurator-loading {
+            text-align: center;
+            color: #666;
+            font-size: 16px;
+        }
+        
+        .configurator-form {
+            max-width: 500px;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 8px;
+            color: #333;
+        }
+        
+        .configurator-input,
+        .configurator-select {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e1e5e9;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: border-color 0.3s ease;
+        }
+        
+        .configurator-input:focus,
+        .configurator-select:focus {
+            outline: none;
+            border-color: #007bff;
+            box-shadow: 0 0 0 3px rgba(0,123,255,0.1);
+        }
+        
+        .price-display {
+            background: #e8f5e8;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+            text-align: center;
+        }
+        
+        .price-amount {
+            font-size: 28px;
+            font-weight: bold;
+            color: #28a745;
+            margin-bottom: 10px;
+        }
+        
+        .price-breakdown {
+            color: #666;
+            font-size: 14px;
+        }
+        
+        .add-to-cart-btn {
+            background: #007bff;
+            color: white;
+            padding: 15px 30px;
+            border: none;
+            border-radius: 8px;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            width: 100%;
+            transition: background-color 0.3s ease;
+        }
+        
+        .add-to-cart-btn:hover {
+            background: #0056b3;
+        }
+        
+        .add-to-cart-btn:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+        }
+        
+        .error-message {
+            background: #f8d7da;
+            color: #721c24;
+            padding: 12px;
+            border-radius: 8px;
+            margin: 10px 0;
+            border: 1px solid #f5c6cb;
+        }
+        
+        .success-message {
+            background: #d4edda;
+            color: #155724;
+            padding: 12px;
+            border-radius: 8px;
+            margin: 10px 0;
+            border: 1px solid #c3e6cb;
+        }
+        
+        .test-header {
+            background: #343a40;
+            color: white;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+        
+        .test-section {
+            background: white;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 8px;
+            border-left: 4px solid #007bff;
+        }
+    </style>
+</head>
+<body>
+    <div class="test-header">
+        <h1>🎨 Shopify Theme Block Test</h1>
+        <p>Liquid configurator.liquid simülasyonu</p>
+    </div>
+
+    <div class="test-section">
+        <h2>📱 Simulated Shopify Product Page</h2>
+        <p><strong>Product:</strong> Özel Çerçeve Ürünü</p>
+        <p><strong>Type:</strong> configurable-frame</p>
+    </div>
+
+    <!-- Simulated Liquid Template Output -->
+    <div id="product-configurator-1234567890" 
+         class="product-configurator"
+         data-product-id="1234567890"
+         data-product-type="configurable-frame"
+         data-app-url="http://localhost:3001">
+      
+      <!-- Loading State -->
+      <div class="configurator-loading" style="display: block;">
+        <p>Loading configurator...</p>
+      </div>
+      
+      <!-- Configuration Form -->
+      <div class="configurator-form" style="display: none;">
+        <h3>Ürün Konfigürasyonu</h3>
+        
+        <div class="form-group">
+          <label for="boy-input-1234567890">Boy (mm):</label>
+          <input 
+            type="number" 
+            id="boy-input-1234567890" 
+            name="boy" 
+            min="1" 
+            max="3000" 
+            placeholder="ör. 400"
+            class="configurator-input" />
+        </div>
+        
+        <div class="form-group">
+          <label for="en-input-1234567890">En (mm):</label>
+          <input 
+            type="number" 
+            id="en-input-1234567890" 
+            name="en" 
+            min="1" 
+            max="2000" 
+            placeholder="ör. 300"
+            class="configurator-input" />
+        </div>
+        
+        <div class="form-group">
+          <label for="materyal-select-1234567890">Materyal:</label>
+          <select id="materyal-select-1234567890" name="materyal" class="configurator-select">
+            <option value="">Materyal seçin...</option>
+            <option value="ahşap">Ahşap</option>
+            <option value="metal">Metal</option>
+            <option value="plastik">Plastik</option>
+            <option value="cam">Cam</option>
+          </select>
+        </div>
+        
+        <!-- Price Display -->
+        <div class="price-display" style="display: none;">
+          <div class="price-amount" id="price-amount-1234567890">₺0.00</div>
+          <div class="price-breakdown" id="price-breakdown-1234567890"></div>
+        </div>
+        
+        <!-- Error Display -->
+        <div class="error-message" id="error-display-1234567890" style="display: none;"></div>
+        
+        <!-- Success Display -->
+        <div class="success-message" id="success-display-1234567890" style="display: none;"></div>
+        
+        <!-- Add to Cart Button -->
+        <button 
+          class="add-to-cart-btn" 
+          id="add-to-cart-1234567890" 
+          disabled>
+          Sepete Ekle
+        </button>
+      </div>
+    </div>
+
+    <div class="test-section">
+        <h3>🧪 Test Controls</h3>
+        <button onclick="testPriceCalculation()" style="margin: 5px; padding: 10px 20px; background: #28a745; color: white; border: none; border-radius: 4px; cursor: pointer;">Test Price Calculation</button>
+        <button onclick="testProductCreation()" style="margin: 5px; padding: 10px 20px; background: #ffc107; color: black; border: none; border-radius: 4px; cursor: pointer;">Test Product Creation</button>
+        <button onclick="testCartAddition()" style="margin: 5px; padding: 10px 20px; background: #dc3545; color: white; border: none; border-radius: 4px; cursor: pointer;">Test Cart Addition</button>
+    </div>
+
+    <script>
+        // Simulated Liquid Template JavaScript (from configurator.liquid)
+        
+        const productId = '1234567890';
+        const appUrl = 'http://localhost:3001';
+        
+        let currentPrice = null;
+        let tempProductData = null;
+        
+        // Initialize configurator
+        document.addEventListener('DOMContentLoaded', function() {
+            initializeConfigurator();
+        });
+        
+        function initializeConfigurator() {
+            console.log('🎯 Initializing Product Configurator');
+            
+            setTimeout(() => {
+                document.querySelector('.configurator-loading').style.display = 'none';
+                document.querySelector('.configurator-form').style.display = 'block';
+                
+                // Add event listeners
+                const boyInput = document.getElementById(`boy-input-${productId}`);
+                const enInput = document.getElementById(`en-input-${productId}`);
+                const materyalSelect = document.getElementById(`materyal-select-${productId}`);
+                const addToCartBtn = document.getElementById(`add-to-cart-${productId}`);
+                
+                [boyInput, enInput, materyalSelect].forEach(input => {
+                    input.addEventListener('input', calculatePrice);
+                    input.addEventListener('change', calculatePrice);
+                });
+                
+                addToCartBtn.addEventListener('click', addToCart);
+                
+                console.log('✅ Configurator initialized successfully');
+            }, 1000);
+        }
+        
+        async function calculatePrice() {
+            const boy = parseInt(document.getElementById(`boy-input-${productId}`).value);
+            const en = parseInt(document.getElementById(`en-input-${productId}`).value);
+            const materyal = document.getElementById(`materyal-select-${productId}`).value;
+            
+            hideMessages();
+            
+            if (!boy || !en || !materyal) {
+                hidePriceDisplay();
+                document.getElementById(`add-to-cart-${productId}`).disabled = true;
+                return;
+            }
+            
+            if (boy <= 0 || en <= 0) {
+                showError('Boyutlar pozitif olmalıdır');
+                return;
+            }
+            
+            try {
+                console.log('📊 Calculating price...', { boy, en, materyal });
+                
+                const response = await fetch(`${appUrl}/api/calculate-price`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({ boy, en, materyal })
+                });
+                
+                const result = await response.json();
+                
+                if (result.success) {
+                    currentPrice = result.data;
+                    displayPrice(result.data);
+                    document.getElementById(`add-to-cart-${productId}`).disabled = false;
+                    console.log('✅ Price calculated:', result.data);
+                } else {
+                    showError(result.error || 'Fiyat hesaplanamadı');
+                    console.error('❌ Price calculation failed:', result.error);
+                }
+            } catch (error) {
+                showError('Fiyat hesaplama hatası: ' + error.message);
+                console.error('❌ Price calculation error:', error);
+            }
+        }
+        
+        function displayPrice(priceData) {
+            const priceAmount = document.getElementById(`price-amount-${productId}`);
+            const priceBreakdown = document.getElementById(`price-breakdown-${productId}`);
+            const priceDisplay = document.querySelector('.price-display');
+            
+            priceAmount.textContent = `₺${priceData.totalPrice}`;
+            priceBreakdown.innerHTML = `
+                Base: ₺${priceData.basePrice} | 
+                Area: ${priceData.breakdown.area}mm² | 
+                Coefficient: ${priceData.breakdown.coefficient} |
+                Size Cost: ₺${priceData.materialCost.toFixed(2)}
+            `;
+            
+            priceDisplay.style.display = 'block';
+        }
+        
+        function hidePriceDisplay() {
+            document.querySelector('.price-display').style.display = 'none';
+        }
+        
+        async function addToCart() {
+            if (!currentPrice) {
+                showError('Önce fiyat hesaplanmalı');
+                return;
+            }
+            
+            const boy = parseInt(document.getElementById(`boy-input-${productId}`).value);
+            const en = parseInt(document.getElementById(`en-input-${productId}`).value);
+            const materyal = document.getElementById(`materyal-select-${productId}`).value;
+            
+            try {
+                console.log('🛒 Creating temporary product...');
+                hideMessages();
+                
+                const response = await fetch(`${appUrl}/api/create-temp-product`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        config: { boy, en, materyal },
+                        price: currentPrice
+                    })
+                });
+                
+                const result = await response.json();
+                
+                if (result.success) {
+                    tempProductData = result.data;
+                    showSuccess(`Ürün sepete eklendi! (${result.data.title}) - Expires: ${new Date(result.data.expiresAt).toLocaleString()}`);
+                    console.log('✅ Product added to cart:', result.data);
+                } else {
+                    showError(result.error || 'Sepete ekleme başarısız');
+                    console.error('❌ Add to cart failed:', result.error);
+                }
+            } catch (error) {
+                showError('Sepete ekleme hatası: ' + error.message);
+                console.error('❌ Add to cart error:', error);
+            }
+        }
+        
+        function showError(message) {
+            const errorDiv = document.getElementById(`error-display-${productId}`);
+            errorDiv.textContent = message;
+            errorDiv.style.display = 'block';
+        }
+        
+        function showSuccess(message) {
+            const successDiv = document.getElementById(`success-display-${productId}`);
+            successDiv.textContent = message;
+            successDiv.style.display = 'block';
+        }
+        
+        function hideMessages() {
+            document.getElementById(`error-display-${productId}`).style.display = 'none';
+            document.getElementById(`success-display-${productId}`).style.display = 'none';
+        }
+        
+        // Test functions
+        function testPriceCalculation() {
+            document.getElementById(`boy-input-${productId}`).value = 500;
+            document.getElementById(`en-input-${productId}`).value = 400;
+            document.getElementById(`materyal-select-${productId}`).value = 'metal';
+            calculatePrice();
+        }
+        
+        function testProductCreation() {
+            if (!currentPrice) {
+                testPriceCalculation();
+                setTimeout(() => {
+                    addToCart();
+                }, 1000);
+            } else {
+                addToCart();
+            }
+        }
+        
+        function testCartAddition() {
+            document.getElementById(`boy-input-${productId}`).value = 800;
+            document.getElementById(`en-input-${productId}`).value = 600;
+            document.getElementById(`materyal-select-${productId}`).value = 'cam';
+            
+            setTimeout(() => {
+                calculatePrice();
+                setTimeout(() => {
+                    addToCart();
+                }, 1000);
+            }, 500);
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,18 @@
+[shopify-api/INFO] version 10.0.0, environment Remix
+[shopify-app/INFO] Future flag v3_authenticatePublic is disabled.
+
+  Enable this flag to allow appProxy and checkout in `shopify.authenticate.public`.
+
+[shopify-app/INFO] Future flag v3_lineItemBilling is disabled.
+
+  Enable this flag to allow billing plans with multiple line items.
+
+[shopify-app/INFO] Future flag v3_webhookAdminContext is disabled.
+
+  Enable this flag to use the standard Admin context when calling `shopify.authenticate.webhook`.
+
+[shopify-app/INFO] Future flag unstable_newEmbeddedAuthStrategy is disabled.
+
+  Enable this to use OAuth token exchange instead of auth code to generate API access tokens.
+  Your app must be using Shopify managed install: https://shopify.dev/docs/apps/auth/installation
+

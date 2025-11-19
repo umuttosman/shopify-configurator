@@ -1,0 +1,56 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = "file:./dev.db"
+}
+
+model Session {
+  id          String    @id
+  shop        String
+  state       String
+  isOnline    Boolean   @default(false)
+  scope       String?
+  expires     DateTime?
+  accessToken String
+  userId      BigInt?
+  firstName   String?
+  lastName    String?
+  email       String?
+  accountOwner Boolean   @default(false)
+  locale      String?
+  collaborator Boolean   @default(false)
+  emailVerified Boolean  @default(false)
+}
+
+model TempProduct {
+  id                String   @id @default(cuid())
+  shopifyProductId  String   @unique
+  shopifyVariantId  String   @unique
+  boy               Int
+  en                Int
+  materyal          String
+  price             Float
+  createdAt         DateTime @default(now())
+  expiresAt         DateTime
+  status            String   @default("active")
+  
+  @@index([status, expiresAt], name: "idx_status_expires")
+  @@index([createdAt], name: "idx_created_at")
+  @@index([boy, en, materyal], name: "idx_config")
+  @@map("temp_products")
+}
+
+model ActivityLog {
+  id        String   @id @default(cuid())
+  action    String   // "product_created", "cart_added", "product_expired", etc.
+  productId String?
+  details   String?  // JSON string with additional details
+  createdAt DateTime @default(now())
+  
+  @@index([action, createdAt], name: "idx_action_created")
+  @@index([createdAt], name: "idx_created_at_log")
+  @@map("activity_logs")
+}

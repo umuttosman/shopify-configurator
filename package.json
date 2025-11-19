@@ -1,0 +1,56 @@
+{
+  "name": "shopify-dynamic-configurator",
+  "version": "1.0.0",
+  "description": "Shopify Dynamic Product Configurator with temporary variants",
+  "type": "module",
+  "scripts": {
+    "build": "remix build",
+    "dev": "shopify app dev",
+    "dev:local": "remix dev",
+    "test:mock": "node test-server.js",
+    "test:features": "node test-new-features.js",
+    "test:all": "npm run test:mock & sleep 2 && npm run test:features",
+    "config:link": "shopify app config link",
+    "config:use": "shopify app config use",
+    "deploy": "shopify app deploy",
+    "docker-start": "npm run setup && npm run start",
+    "lint": "eslint --cache --cache-location ./node_modules/.cache/eslint .",
+    "setup": "prisma generate && prisma migrate deploy",
+    "start": "node quick-server.js",
+    "vercel-build": "echo 'Build complete'",
+    "typecheck": "tsc"
+  },
+  "dependencies": {
+    "@prisma/client": "^5.0.0",
+    "@remix-run/node": "^2.0.0",
+    "@remix-run/react": "^2.0.0",
+    "@remix-run/serve": "^2.0.0",
+    "@shopify/polaris": "^12.0.0",
+    "@shopify/shopify-app-remix": "^2.0.0",
+    "@shopify/shopify-app-session-storage-prisma": "^4.0.0",
+    "cors": "^2.8.5",
+    "express": "^4.21.2",
+    "isbot": "^3.6.8",
+    "prisma": "^5.0.0",
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0"
+  },
+  "devDependencies": {
+    "@remix-run/dev": "^2.17.2",
+    "@shopify/cli": "^3.87.0",
+    "@types/react": "^18.2.20",
+    "@types/react-dom": "^18.2.7",
+    "eslint": "^8.42.0",
+    "typescript": "^5.1.6",
+    "vite": "^5.1.0"
+  },
+  "workspaces": [
+    "extensions/*"
+  ],
+  "trustedDependencies": [
+    "@shopify/plugin-cloudflare"
+  ],
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

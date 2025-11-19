@@ -1,0 +1,18 @@
+{
+  "version": 2,
+  "builds": [
+    {
+      "src": "quick-server.js",
+      "use": "@vercel/node"
+    }
+  ],
+  "routes": [
+    {
+      "src": "/(.*)",
+      "dest": "quick-server.js"
+    }
+  ],
+  "env": {
+    "NODE_ENV": "production"
+  }
+}
